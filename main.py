@@ -5,12 +5,14 @@ import os
 from pathlib import Path
 
 EXCUSE = (
-    "I finished it at 11:57, then my toddler unplugged the router to "
-    "charge his toy dinosaur, which apparently also needed the internet."
+    "My laptop died at 11:58 while my toddler was using its charger to "
+    "revive a toy dinosaur that, apparently, also had a deadline."
 )
 
 
 def main() -> None:
+    if not 1 <= len(EXCUSE) <= 140 or sum(EXCUSE.count(mark) for mark in ".?!") != 1:
+        raise ValueError("excuse must be one sentence of 1-140 characters")
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     output_dir.mkdir(parents=True, exist_ok=True)
     entry_path = output_dir / "entry.txt"
